@@ -20,7 +20,7 @@ namespace EstructuraDinamica
 
         private void btNum_Click(object sender, EventArgs e)
         {
-            int edad = int.Parse(txtNum.Text);
+            int edad = int.Parse(tbNumero.Text);
             pila .Push(edad);
             Mostrar();
         }
@@ -59,22 +59,29 @@ namespace EstructuraDinamica
             }
             
         }
+        private void Ordenar()
+        {
+            Stack<int> PilaAux = new Stack<int>();
+            while (pila.Count > 0)
+            {
+
+                int temp = pila.Pop();
+                while (PilaAux.Count > 0 && PilaAux.Peek() > temp)
+                {
+                    pila.Push(PilaAux.Pop());
+
+                }
+                PilaAux.Push(temp);
+
+            }
+            pila = PilaAux;
+
+        }
+
         //Ordenar de mayor a menor
         private void BtnOrdenar_Click(object sender, EventArgs e)
         {
-            if (pila.Count > 0)
-            {
-                pila.Pop();
-                
+           Ordenar();
 
-                Mostrar();
-            }
-            else
-            {
-                MessageBox.Show("La pila está vacía.");
-            }
         }
-       
-
-    }
 }
